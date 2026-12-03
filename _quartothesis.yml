@@ -1,0 +1,59 @@
+project:
+  type: book
+
+book:
+  title: "thesisquatro_book"
+  author: "Tabitha Mogaka"
+  date: "12/3/2026"
+  chapters:
+    - chapter 1.qmd
+    - chapter 2.qmd
+    - chapter 3.qmd
+    - Discussion.qmd
+    - Conclusion.qmd
+    - References.qmd
+
+    
+
+bibliography: references.bib
+
+format:
+  html:
+    theme:
+      - cosmo
+      - brand
+  pdf:
+    documentclass: book
+    papersize: a4
+    fontsize: 12pt
+    margin-left: 1.5in   
+    margin-right: 1in
+    toc: true            
+    number-sections: true
+    colorlinks: true    
+    fontfamily: times
+
+editor: visual
+
+execute:
+  cache: true # for heavy computational models
+  
+  project:
+  type: book
+
+book:
+  title: "Chapter 01"
+  author: "Tabitha Mogaka"
+  date: `r Sys.Date()`"
+  chapters:
+    - introduction.qmd
+    - background.qmd
+    - theoretical background.qmd
+    - empirical background.qmd
+    - Conceptual framework.qmd
+    - summary.qmd
+  appendices:
+    - tools.qmd
+    - resources.qmd
+    
+

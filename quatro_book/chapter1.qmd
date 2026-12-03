@@ -1,0 +1,23 @@
+# chapter 1 {.unnumbered}
+    
+```{r}
+```
+
+## Creare cartelle ordinate 
+
+::: {style="font-size: 0.8em;"}
+
+For each chapter you can put a folder inside the folder of the project and call it in the  _quarto.yml with the right working directory.
+
+:::
+
+``` yaml
+project:
+  type: book
+
+
+
+
+
+
+```
