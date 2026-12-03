@@ -1,0 +1,162 @@
+---
+title: "Quatroexercise.1"
+author: "Tabitha Mogaka"
+format: html
+output: html_document
+bibliographystyle: apa
+bibliography: "Sara_dataset.bib"
+csl: "apa.csl"
+documentclass: "apa7"
+execute: 
+  cache: true
+  warning: false
+embed-resources: true
+self-contained-math: true
+code-fold: true
+editor: 
+  markdown: 
+    wrap: 72
+---
+
+```{css, echo=FALSE}
+.title {
+  font-size: 100px;
+  color: purple !important;
+}
+```
+
+
+```{r}
+library(readxl)
+DATA <- read_xls("Sara_dataset.xls", col_names = TRUE)
+
+DATA
+
+```
+
+
+
+```{r}
+
+library(psych)
+library(knitr)
+
+cont_vars <- c("phobia", "prevmath", "mathquiz", "statquiz",
+               "hr_base", "hr_pre", "hr_post",
+
+               "anx_base", "anx_pre", "anx_post")
+
+```
+
+# Descriptive statistics summary table
+
+```{r}
+desc_table <- describe(DATA[cont_vars], IQR = TRUE)[, c("n", "mean", "sd", "median", "IQR", "min", "max", "skew")]
+
+kable(desc_table, format = "html", digits = 2,
+      caption = "Descriptive Statistics for Continuous Variables")
+```
+
+```{r}
+cont_vars <- c("phobia", "prevmath", "mathquiz", "statquiz",
+               "hr_base", "hr_pre", "hr_post",
+               "anx_base", "anx_pre", "anx_post")
+
+```
+
+Analyze data
+
+```{r}
+library(readxl)
+
+cor_pre <- cor(DATA$anx_pre, DATA$mathquiz, use = "complete.obs")
+cor_pre
+
+```
+
+::::: columns
+::: {.column width="50%"}
+:::
+
+::: {.column width="50%"}
+:::
+:::::
+
+
+This is <span style="color:purple;">amazing</span> !
+
+#Insert an Image
+
+![](figures/magic.png){fig-align="center"}
+[m&m](https://www.mms.com/it-it/scopri/i-nostri-negozi-mms)
+
+
+Error related negativity are used to evaluate response mechanisms in children (Ladouceur et.al., 2006)
+
+In their article Error related negativity
+
+@ladouceur2006increased discuss response mechanisms in children............ [@ladouceur2006increased]
+
+The Sara_datase.xls contains 100 observations with 13 variables, of physiological assessments and self reported anxiety scales related to math anxiety. Scores are recorded as HR and anxiety measures  (before and after) mathematics and statistics quizes. Some values are missing within math anxiety variable, 
+
+
+EXTRA
+
+Correlations:
+
+```{r}
+library(readxl)
+DATA <- read_xls(path = "Sara_dataset.xls")
+
+
+cor_pre <- cor(DATA$anx_pre, DATA$mathquiz, use = "complete.obs")
+
+
+cor_pre
+```
+Correlation between math and anxiety -> $r =$ `\r cor_pre\`
+
+`\r cor(DATA$anx_pre, DATA$mathquiz, use = "complete.obs")`
+
+
+
+Create a figure using the data
+
+```{r}
+
+library(ggplot2)
+library(tidyr)
+
+DATA |>
+  pivot_longer(c(hr_base, hr_pre, hr_post), names_to = "Time", values_to = "HR") |>
+  ggplot(aes(Time, HR, fill = Time)) +
+  geom_boxplot(alpha = 0.7) +
+  scale_fill_brewer(palette = "Dark2") +
+  theme_minimal() + theme(legend.position = "none")
+
+```
+
+```{r}
+#| fig-width: 11
+#| 
+#| fig-height: 11
+#| message: false
+#| warning: false
+
+library(ggplot2)
+library(GGally)
+
+DATA$cond_factor <- factor(DATA$cond)
+
+ggpairs(DATA,
+        columns = cont_vars,
+        aes(color = cond_factor, alpha = 0.6),
+        upper = list(continuous = wrap("cor", size = 2.8)),
+        lower = list(continuous = wrap("points", size = 1.2)),
+        diag  = list(continuous = wrap("densityDiag", alpha = 0.5))) +
+  scale_color_brewer(palette = "Set1") +
+  scale_fill_brewer(palette = "Set1") +
+  theme_minimal()
+```
+
+```

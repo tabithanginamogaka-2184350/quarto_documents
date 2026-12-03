@@ -1,0 +1,121 @@
+---
+title: "Exercise 2"
+author: "Tabitha Mogaka"
+format: revealjs
+csl: apa.csl
+theme: serif
+footer: "tabithangina.mogaka@studenti.unipd.it"
+toc: true
+toc-title: Stats!
+toc-depth: 4
+self-contained: true
+embed-resources: true
+slide-number: h/v
+show-slide-number: all
+transition: slide
+background-transition: fade
+scrollable: true
+smaller: true
+---
+
+## Desriptive Statistics
+
+## IQR
+
+```{r}
+#| echo: false
+#| results: hide
+library(tidyr)
+library(psych)
+library(knitr)
+library(readxl)
+library(ggplot2)
+
+DATA <- read_xls("C:/Users/tabby/OneDrive/Documents/ARCA.26/ARCA.R_Markdown/quarto_documents/Sara_dataset.xls", col_names = TRUE)
+
+DATA
+
+cont_vars <- c("phobia", "prevmath", "mathquiz", "statquiz",
+               "hr_base", "hr_pre", "hr_post",
+               
+               "anx_base", "anx_pre", "anx_post")
+
+```
+
+## Desriptive Statistics
+
+```{r}
+
+desc_table <- describe(DATA[cont_vars], IQR = TRUE)[, c("n", "mean", "sd", "median", "IQR", "min", "max", "skew")]
+
+kable(desc_table, format = "html", digits = 2,
+      caption = "Descriptive Statistics for Continuous Variables")
+```
+
+## Codes & Figures
+
+```{r}
+#| echo: true
+#| code-fold: true
+#| output-location: fragment
+
+library(readxl)
+library(tidyverse)
+library(corrplot)
+library(rstatix)
+
+
+DATA <- read_xls("Sara_dataset.xls")
+DATA <- read_xls(path = "Sara_dataset.xls")
+cor_pre <- cor(DATA$anx_pre, DATA$mathquiz, use = "complete.obs")
+cor_pre
+
+DATA |>
+  pivot_longer(c(hr_base, hr_pre, hr_post), names_to = "Time", values_to = "HR") |>
+  ggplot(aes(Time, HR, fill = Time)) +
+  geom_boxplot(alpha = 0.7) +
+  scale_fill_brewer(palette = "Dark2") +
+  theme_minimal() + theme(legend.position = "none")
+```
+
+## The boxplot allows you to examine {.unlisted}
+
+::: incremental
+
+::: {style="margin-top: 0.5px;"}
+
+Differences in median heart rate across time 
+:::
+
+## 
+::: {style="margin-top: 1px; font-size: 1em; color: green;"}
+
+Variability in heart rate. Distribution and potential outliers 
+:::
+
+## {.scrollable}
+
+::: {style="margin-top: 1px; font-size: 1em; color: blue;"}
+
+Possible changes in physiological arousal before and after the task 
+
+:::
+
+## ERN: What is it {background-color="#f984ad"}
+
+[![](){width="Infinitycm" height="3cm"}![](){width="Infinity" height="5"}]((https://acamh.onlinelibrary.wiley.com/doi/10.1111/j.1469-7610.2006.01654.x))Mappings
+
+These data provide evidence for increased ERN amplitude localized to the ACC in children diagnosed with an anxiety disorder, suggesting altered maturational patterns of the ACC circuitry early in the course of this illness.
+
+<https://acamh.onlinelibrary.wiley.com/doi/10.1111/j.1469-7610.2006.01654.x>
+
+::: footer
+(Ladouceur et.al., 2006)
+
+:::
+
+## 
+
+![](images/WhatsApp%20Image%202026-06-21%20at%2020.04.00-01.jpeg){fig-align="center"}
+
+:::
